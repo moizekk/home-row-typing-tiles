@@ -1,8 +1,5 @@
-//
-// Created by Abdul Moiz on 17/12/2026.
-//
+
 #include<iostream>
-#include<fstream>
 #include<conio.h>
  #include <cstdlib>
 #include<string>
@@ -53,13 +50,7 @@ void gridstructure(char grid[ROWS][LANES]) {
 
     for (int i=0;i<ROWS;i++) {
         for (int b=0;b<LANES;b++) {
-            if (i==ROWS) {
-                cout<<setw(3)<<"------"<<setw(5);
-            }
-            else {
-                cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
-            }
-
+                cout<<setw(5)<<" | "<<grid[i][b]<<" | ";          // grid lines print kar raha
         }
         cout<<endl;
     }
@@ -71,6 +62,7 @@ void gridstructure_2(char grid[ROWS_2][LANES_2]) {
     for (int i=0;i<ROWS_2;i++) {
         for (int b=0;b<LANES_2;b++) {
             cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
+
         }
 
     }
@@ -81,7 +73,7 @@ void gridstructure_2(char grid[ROWS_2][LANES_2]) {
 void  falling(char grid[ROWS][LANES]) {
         for (int b = ROWS -1; b > 0; b--) {
             for (int c = 0; c < LANES; c++) {
-            if (grid[b-1][c] != ' ') {
+            if (grid[b-1][c] != ' ') {                            // letters fall kar rahe
                 grid[b][c] = grid[b-1][c];
                 grid[b-1][c] = ' ';
 
@@ -95,7 +87,7 @@ void  falling_2(char grid[ROWS_2][LANES_2]) {
     for (int b = ROWS_2 -1; b > 0; b--) {
         for (int c = 0; c < LANES_2; c++) {
             if (grid[b-1][c] != ' ') {
-                grid[b][c] = grid[b-1][c];
+                grid[b][c] = grid[b-1][c];                               // 16 by 16 ke falling ke liye
                 grid[b-1][c] = ' ';
 
             }
@@ -113,13 +105,13 @@ void wrongkeys(char grid[ROWS][LANES]) {
         for (int b=0;b<LANES;b++) {
             if (grid[i][b]!=' ') {
                 target=grid[i][b];
-                break;
+                break;                                         // wrong keys count karne ke liye
             }
             if (target!=' ') {
                 break;
             }
         }
-    }  if (toupper(key) !=target&&key!=0 && target!=0) {
+    }  if (toupper(key) !=target && key!=0 && target!=0) {
         wcount++;
         Beep(10,400);
     }
@@ -137,9 +129,9 @@ void wrongkeys_2(char grid_2[ROWS_2][LANES_2]) {
                 break;
             }
         }
-    }  if (toupper(key) !=target&&key!=0 && target!=0) {
+    }  if (toupper(key) !=target && key!=0 && target!=0) {
         wcount++;
-        Beep(10,400);
+        Beep(400,400);
     }
 }
 void input(char grid[ROWS][LANES]) {
@@ -278,21 +270,11 @@ void input(char grid[ROWS][LANES]) {
                     Sleep(2500);
                     exit(0);
                 }
-                else if ( toupper(key)=='p') {
-                    system ("cls");
-                    cout<<"GAME PAUSED"<<endl;
-                    ofstream file("files.txt");
-                    file<<choice<<" "<<count<<" "<<wcount<<" ";
-                    for (int i=0;i<ROWS;i++) {
-                        for (int b=0;b<LANES;b++) {
-                            file<<grid[i][b];
-                        }
-                    }
-                   file.close();
 
-                }
+            }if (!hit) {
+                wrongkeys(grid);
             }
-                        wrongkeys(grid);
+
 
 
 
@@ -536,7 +518,6 @@ void starting_timer () {
 }
 void counting_scores () {
     cout<<setw(20)<<"score: "<<count<<endl;
-
 }
 void counting_lives ( char  grid[ ROWS ][LANES]) {
 
